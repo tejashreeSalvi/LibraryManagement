@@ -128,12 +128,22 @@ The frontend will start on `http://localhost:5173`
 
 ## Default Admin Credentials
 
-When you first run the application, a default admin account is created:
+When you first run the application, a default admin account is created. Configure credentials using environment variables:
 
-- **Email:** admin@library.com
-- **Password:** admin123
+- **Email:** Set via `ADMIN_EMAIL` environment variable (default: admin@example.com)
+- **Password:** Set via `ADMIN_PASSWORD` environment variable (default: changepassword123)
 
-**Important:** Change these credentials in a production environment!
+**Important:** Change these default credentials in a production environment!
+
+## Environment Variables
+
+Add these to your `.env` file in the backend directory:
+
+```env
+ADMIN_EMAIL=your-admin-email@domain.com
+ADMIN_PASSWORD=your-secure-password
+MONGODB_URI=your-mongodb-connection-string
+```
 
 ## API Endpoints
 

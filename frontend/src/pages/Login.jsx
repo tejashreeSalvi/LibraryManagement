@@ -98,13 +98,7 @@ const Login = ({ onLogin }) => {
             )}
           </button>
 
-          <div className="alert alert-info">
-            <div style={{ fontSize: '0.875rem' }}>
-              <strong>Default credentials:</strong><br />
-              Email: admin@library.com<br />
-              Password: admin123
-            </div>
-          </div>
+
         </form>
       </div>
     </div>

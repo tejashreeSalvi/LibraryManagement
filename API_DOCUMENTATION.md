@@ -12,8 +12,8 @@ Login with admin credentials.
 **Request Body:**
 ```json
 {
-  "email": "admin@library.com",
-  "password": "admin123"
+  "email": "your-admin-email@example.com",
+  "password": "your-secure-password"
 }
 ```
 

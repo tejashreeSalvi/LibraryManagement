@@ -2,16 +2,24 @@
 node_modules/
 backend/__pycache__/
 backend/*.pyc
+
+# Environment files - NEVER commit these!
+.env
+.env.local
+.env.production
 backend/.env
+frontend/.env
+
+# Credentials and secrets
+**/credentials.json
+**/secrets.json
+**/*password*
+**/*secret*
+**/*key*.json
 
 # Production builds
 frontend/dist/
 frontend/build/
-
-# Environment files
-.env
-.env.local
-.env.production
 
 # Logs
 *.log
@@ -36,3 +44,11 @@ pids
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Database files
+*.db
+*.sqlite
+
+# Backup files
+*.backup
+*.bak

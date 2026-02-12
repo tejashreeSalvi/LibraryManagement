@@ -42,13 +42,16 @@ def check_password(password, hashed):
 
 def initialize_admin():
     if admins.count_documents({}) == 0:
+        # Create admin with environment variables or manual setup
+        admin_email = os.getenv('ADMIN_EMAIL', 'admin@example.com')
+        admin_password = os.getenv('ADMIN_PASSWORD', 'changepassword123')
         admin_data = {
-            'email': 'admin@library.com',
-            'password': hash_password('admin123'),
+            'email': admin_email,
+            'password': hash_password(admin_password),
             'created_at': datetime.now()
         }
         admins.insert_one(admin_data)
-        print("Default admin created: admin@library.com / admin123")
+        print(f"Default admin created: {admin_email} / Check environment variables for password")
 
 # Routes
 

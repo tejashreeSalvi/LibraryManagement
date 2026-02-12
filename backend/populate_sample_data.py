@@ -112,11 +112,12 @@ SAMPLE_STUDENTS = [
     }
 ]
 
+
 def add_books():
     """Add sample books to the database"""
     print("Adding sample books...")
     success_count = 0
-    
+
     for book in SAMPLE_BOOKS:
         try:
             response = requests.post(f'{BASE_URL}/books', json=book)
@@ -124,17 +125,19 @@ def add_books():
                 success_count += 1
                 print(f"✓ Added book: {book['title']}")
             else:
-                print(f"✗ Failed to add book: {book['title']} - {response.json().get('error', 'Unknown error')}")
+                print(
+                    f"✗ Failed to add book: {book['title']} - {response.json().get('error', 'Unknown error')}")
         except Exception as e:
             print(f"✗ Error adding book {book['title']}: {e}")
-    
+
     print(f"\nBooks added successfully: {success_count}/{len(SAMPLE_BOOKS)}")
+
 
 def add_students():
     """Add sample students to the database"""
     print("\nAdding sample students...")
     success_count = 0
-    
+
     for student in SAMPLE_STUDENTS:
         try:
             response = requests.post(f'{BASE_URL}/students', json=student)
@@ -142,11 +145,14 @@ def add_students():
                 success_count += 1
                 print(f"✓ Added student: {student['name']}")
             else:
-                print(f"✗ Failed to add student: {student['name']} - {response.json().get('error', 'Unknown error')}")
+                print(
+                    f"✗ Failed to add student: {student['name']} - {response.json().get('error', 'Unknown error')}")
         except Exception as e:
             print(f"✗ Error adding student {student['name']}: {e}")
-    
-    print(f"\nStudents added successfully: {success_count}/{len(SAMPLE_STUDENTS)}")
+
+    print(
+        f"\nStudents added successfully: {success_count}/{len(SAMPLE_STUDENTS)}")
+
 
 def check_api_health():
     """Check if the API is running"""
@@ -156,23 +162,24 @@ def check_api_health():
     except:
         return False
 
+
 def main():
     """Main function to populate sample data"""
     print("Library Management System - Sample Data Population")
     print("=" * 55)
-    
+
     # Check if API is running
     if not check_api_health():
-        print("❌ Error: API server is not running!")
+        print("Error: API server is not running!")
         print("Please start the Flask server first: python app.py")
         return
-    
-    print("✅ API server is running")
-    
+
+    print("API server is running")
+
     # Add sample data
     add_books()
     add_students()
-    
+
     print("\n" + "=" * 55)
     print("Sample data population completed!")
     print("\nYou can now:")
@@ -180,6 +187,7 @@ def main():
     print("2. Login with: admin@library.com / admin123")
     print("3. Explore the books and students sections")
     print("4. Try issuing books to students")
+
 
 if __name__ == "__main__":
     main()

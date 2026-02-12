@@ -25,7 +25,7 @@ def test_admin_login():
     print("\nTesting admin login...")
     try:
         data = {
-            'email': 'admin@library.com',
+            'email': 'admin@example.com',
             'password': 'admin123'
         }
         response = requests.post(f'{BASE_URL}/admin/login', json=data)
